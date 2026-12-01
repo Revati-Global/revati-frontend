@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, MapPin, Calendar, Zap, ShieldCheck } from 'lucid
 import { getProjects, getProjectBySlug } from '@/lib/api';
 import { Metadata } from 'next';
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const projects = await getProjects();
   return projects.map((p) => ({ slug: p.slug }));

@@ -9,8 +9,7 @@ export const metadata: Metadata = {
   description: 'Download official engineering brochures and technical datasheets for Revati Global systems.',
 };
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 300;
 
 export default async function DownloadsPage() {
   const downloads = await getDownloads();

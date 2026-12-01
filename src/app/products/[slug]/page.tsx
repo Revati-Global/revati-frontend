@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, Zap, Download, ShieldCheck, FileText } from 'luc
 import { getProducts, getProductBySlug } from '@/lib/api';
 import { Metadata } from 'next';
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const products = await getProducts();
   return products.map((p) => ({ slug: p.slug }));

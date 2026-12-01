@@ -6,6 +6,8 @@ import { ArrowLeft, Calendar, User, ArrowRight } from 'lucide-react';
 import { getBlogs, getBlogBySlug } from '@/lib/api';
 import { Metadata } from 'next';
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const blogs = await getBlogs();
   return blogs.map((b) => ({ slug: b.slug }));

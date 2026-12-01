@@ -6,6 +6,8 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Shield, Wrench, Download } from 'l
 import { getSolutions, getSolutionBySlug } from '@/lib/api';
 import { Metadata } from 'next';
 
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const solutions = await getSolutions();
   return solutions.map((s) => ({ slug: s.slug }));
