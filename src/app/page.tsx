@@ -212,26 +212,26 @@ export default async function HomePage() {
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#35313B]/80 via-transparent to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
-                  <span className="px-2.5 py-1 rounded bg-[#645394] text-[10px] font-mono font-bold uppercase tracking-wider">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1E1B24]/95 via-[#35313B]/60 to-transparent" />
+                <div className="absolute bottom-5 left-5 right-5 text-white bg-[#1E1B24]/75 backdrop-blur-sm p-4 rounded-xl border border-white/15 space-y-1.5">
+                  <span className="inline-block px-2.5 py-1 rounded bg-[#645394] text-white text-[10px] font-mono font-bold uppercase tracking-wider">
                     Engineering Headquarters
                   </span>
-                  <h4 className="text-base font-bold font-heading">
+                  <h4 className="text-base font-bold font-heading text-white leading-snug">
                     37, Kabi Sukanta Sarani Road, 37/E
                   </h4>
-                  <p className="text-xs text-[#D9DDE3]">
+                  <p className="text-xs text-[#E2E6EC]">
                     North Dumdum, West Bengal 700051 &bull; Turnkey Engineering Management
                   </p>
                 </div>
               </div>
             </div>
             {/* Experience Pill */}
-            <div className="absolute -bottom-6 -right-4 sm:bottom-6 sm:-right-6 p-4 rounded-2xl bg-[#645394] text-white shadow-xl flex items-center gap-3 border-2 border-white">
+            <div className="absolute top-6 -right-3 sm:top-8 sm:-right-6 p-4 rounded-2xl bg-[#645394] text-white shadow-xl flex items-center gap-3 border-2 border-white">
               <Award className="w-8 h-8 text-white shrink-0" />
               <div>
-                <div className="text-xl font-bold font-mono leading-none">20+ Years</div>
-                <div className="text-[10px] text-[#D9DDE3] uppercase tracking-wider">Combined Pedigree</div>
+                <div className="text-xl font-bold font-mono leading-none text-white">10+ Years</div>
+                <div className="text-[10px] text-[#E2E6EC] uppercase tracking-wider">Combined Pedigree</div>
               </div>
             </div>
           </div>
