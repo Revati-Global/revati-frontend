@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight, Zap, Download } from 'lucide-react';
 import { getProducts } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -66,7 +67,7 @@ export default async function ProductsPage() {
                     {prod.title}
                   </h3>
                   <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                    {prod.description}
+                    {stripHtml(prod.description)}
                   </p>
                 </div>
 

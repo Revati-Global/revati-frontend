@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Calendar, User } from 'lucide-react';
 import { getBlogs } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -68,8 +69,8 @@ export default async function BlogPage() {
                   <h3 className="text-xl font-bold text-[#35313B] group-hover:text-[#645394] transition-colors font-heading leading-snug">
                     {post.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {post.summary}
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                    {stripHtml(post.summary || post.description)}
                   </p>
                 </div>
 

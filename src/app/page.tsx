@@ -29,6 +29,7 @@ import {
   getProjects,
   getTestimonials
 } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
 
 export const revalidate = 300;
 
@@ -342,7 +343,7 @@ export default async function HomePage() {
                       {sol.title}
                     </h3>
                     <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                      {sol.summary || sol.description}
+                      {stripHtml(sol.summary || sol.description)}
                     </p>
                   </div>
 
@@ -442,9 +443,9 @@ export default async function HomePage() {
                   <h3 className="text-sm font-bold font-heading text-white group-hover:text-[#D9DDE3] transition-colors">
                     {app.title}
                   </h3>
-                  {app.summary && (
+                  {(app.summary || app.description) && (
                     <p className="text-[11px] text-[#D9DDE3]/80 line-clamp-2">
-                      {app.summary}
+                      {stripHtml(app.summary || app.description)}
                     </p>
                   )}
                 </div>
@@ -512,7 +513,7 @@ export default async function HomePage() {
                     {proj.title}
                   </h3>
                   <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                    {proj.summary || proj.description}
+                    {stripHtml(proj.summary || proj.description)}
                   </p>
                 </div>
 

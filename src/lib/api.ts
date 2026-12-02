@@ -55,6 +55,8 @@ export interface Product {
   category_slug?: string;
   description?: string;
   feature_and_benefit?: string;
+  benefit_description?: string;
+  benefit_image?: string;
   capacity?: string;
   power?: string;
   specifications?: Array<{ key: string; value: string }>;
@@ -109,6 +111,7 @@ export interface BlogPost {
   title: string;
   slug: string;
   summary: string;
+  description?: string;
   content?: string;
   image?: string;
   published_at?: string;

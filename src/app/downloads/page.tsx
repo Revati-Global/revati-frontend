@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Download, FileText, ArrowRight, ShieldCheck } from 'lucide-react';
 import { getDownloads } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -52,8 +53,8 @@ export default async function DownloadsPage() {
                   {doc.title}
                 </h3>
                 {doc.description && (
-                  <p className="text-xs text-slate-500 leading-relaxed">
-                    {doc.description}
+                  <p className="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                    {stripHtml(doc.description)}
                   </p>
                 )}
               </div>

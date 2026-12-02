@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Factory } from 'lucide-react';
 import { getApplications } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -55,8 +56,8 @@ export default async function ApplicationsPage() {
                   <h3 className="text-xl font-extrabold text-[#35313B] font-heading">
                     {app.title}
                   </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    {app.summary}
+                  <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                    {stripHtml(app.summary || app.description)}
                   </p>
                 </div>
 

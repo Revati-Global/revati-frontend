@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar, User, ArrowRight } from 'lucide-react';
 import { getBlogs, getBlogBySlug } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
+import { RichTextContent } from '@/components/common/RichTextContent';
 import { Metadata } from 'next';
 
 export const revalidate = 300;
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!post) return { title: 'Article Not Found' };
   return {
     title: `${post.title} | Technical Blog`,
-    description: post.summary,
+    description: stripHtml(post.summary || post.description).slice(0, 160),
   };
 }
 
@@ -53,9 +55,11 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#35313B] font-heading leading-tight">
             {post.title}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            {post.summary}
-          </p>
+          {(post.summary || post.description) && (
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed line-clamp-3">
+              {stripHtml(post.summary || post.description)}
+            </p>
+          )}
         </div>
       </section>
 
@@ -73,24 +77,7 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
         </div>
 
         <div className="bg-white p-8 sm:p-12 rounded-3xl border border-[#D9DDE3] shadow-sm text-slate-800 leading-relaxed text-sm sm:text-base space-y-6">
-          <div className="space-y-4">
-            <h2 className="text-2xl font-bold text-[#35313B] font-heading">
-              Thermodynamic Foundations & Practical Engineering
-            </h2>
-            <p>
-              Industrial process heating constitutes over 60% of manufacturing energy demand across the food, beverage, chemical, and pharmaceutical sectors. Conventional heating regimes rely overwhelmingly on combustion boilers firing diesel, furnace oil, or natural gas—introducing persistent operational carbon emissions and steep thermal fuel penalties.
-            </p>
-            <p>
-              By leveraging advanced vapor compression cycles and environmentally compliant low-GWP refrigerants such as R1234ze and R513A, modern industrial heat pumps capture waste heat from cooling loops, condensers, or ambient air, and upgrade this energy to supply continuous hot water up to 90°C.
-            </p>
-          </div>
-
-          <div className="p-6 bg-[#F2F1F5] rounded-2xl border-l-4 border-[#645394] space-y-2">
-            <h4 className="font-bold text-[#35313B] text-sm">Key Engineering Rule</h4>
-            <p className="text-xs text-slate-700">
-              For every 1 kW of electrical energy supplied to an inverter screw compressor, a well-engineered industrial heat pump delivers 3.5 to 4.2 kW of usable process thermal energy—slashing carbon output while preserving plant reliability.
-            </p>
-          </div>
+          <RichTextContent html={post.content || post.description || post.summary} className="text-sm sm:text-base" />
         </div>
 
         <div className="pt-6 flex justify-between items-center border-t border-[#D9DDE3]">

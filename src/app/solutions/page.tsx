@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { getSolutions } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -55,8 +56,8 @@ export default async function SolutionsPage() {
                   <h3 className="text-2xl font-extrabold text-[#35313B] font-heading">
                     {sol.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    {sol.summary}
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                    {stripHtml(sol.summary || sol.description)}
                   </p>
 
                   {sol.features && sol.features.length > 0 && (

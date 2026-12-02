@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, MapPin, Calendar, Zap } from 'lucide-react';
 import { getProjects } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -66,7 +67,7 @@ export default async function ProjectsPage() {
                     {proj.title}
                   </h3>
                   <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
-                    {proj.summary}
+                    {stripHtml(proj.summary || proj.description)}
                   </p>
 
                   <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500">

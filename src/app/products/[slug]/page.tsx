@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Zap, Download, ShieldCheck, FileText } from 'lucide-react';
 import { getProducts, getProductBySlug } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
+import { RichTextContent } from '@/components/common/RichTextContent';
 import { Metadata } from 'next';
 
 export const revalidate = 300;
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!prod) return { title: 'Product Not Found' };
   return {
     title: `${prod.title} | Products & Machinery`,
-    description: prod.description,
+    description: stripHtml(prod.description).slice(0, 160),
   };
 }
 
@@ -46,9 +48,11 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#35313B] font-heading">
             {product.title}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-            {product.description}
-          </p>
+          {product.description && (
+            <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed line-clamp-3">
+              {stripHtml(product.description)}
+            </p>
+          )}
         </div>
       </section>
 
@@ -68,15 +72,22 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
               />
             </div>
 
+            {product.description && (
+              <div className="bg-white p-8 rounded-3xl border border-[#D9DDE3] shadow-sm space-y-4">
+                <h2 className="text-xl font-bold text-[#35313B] font-heading">
+                  System Overview
+                </h2>
+                <RichTextContent html={product.description} />
+              </div>
+            )}
+
             {/* Features & Benefits */}
-            {product.feature_and_benefit && (
+            {(product.feature_and_benefit || product.benefit_description) && (
               <div className="bg-white p-8 rounded-3xl border border-[#D9DDE3] shadow-sm space-y-4">
                 <h2 className="text-xl font-bold text-[#35313B] font-heading">
                   Features & Engineering Advantages
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
-                  {product.feature_and_benefit}
-                </p>
+                <RichTextContent html={product.benefit_description || product.feature_and_benefit} />
               </div>
             )}
 

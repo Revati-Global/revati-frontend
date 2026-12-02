@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, MapPin, Calendar, Zap, ShieldCheck } from 'lucide-react';
 import { getProjects, getProjectBySlug } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
+import { RichTextContent } from '@/components/common/RichTextContent';
 import { Metadata } from 'next';
 
 export const revalidate = 300;
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!proj) return { title: 'Project Not Found' };
   return {
     title: `${proj.title} | Projects & References`,
-    description: proj.summary,
+    description: stripHtml(proj.summary || proj.description).slice(0, 160),
   };
 }
 
@@ -41,9 +43,11 @@ export default async function ProjectDetailPage({ params }: { params: { slug: st
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#35313B] font-heading">
             {project.title}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-            {project.summary}
-          </p>
+          {(project.summary || project.description) && (
+            <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed line-clamp-3">
+              {stripHtml(project.summary || project.description)}
+            </p>
+          )}
         </div>
       </section>
 
@@ -66,9 +70,7 @@ export default async function ProjectDetailPage({ params }: { params: { slug: st
               <h2 className="text-2xl font-bold text-[#35313B] font-heading">
                 Commission Scope & Performance Overview
               </h2>
-              <div className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
-                {project.description || project.summary}
-              </div>
+              <RichTextContent html={project.description || project.summary} />
             </div>
           </div>
 

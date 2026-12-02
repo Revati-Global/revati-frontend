@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Shield, Wrench, Download } from 'lucide-react';
 import { getSolutions, getSolutionBySlug } from '@/lib/api';
+import { stripHtml } from '@/lib/html';
+import { RichTextContent } from '@/components/common/RichTextContent';
 import { Metadata } from 'next';
 
 export const revalidate = 300;
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!sol) return { title: 'Solution Not Found' };
   return {
     title: `${sol.title} | Engineering Solutions`,
-    description: sol.summary,
+    description: stripHtml(sol.summary || sol.description).slice(0, 160),
   };
 }
 
@@ -41,9 +43,11 @@ export default async function SolutionDetailPage({ params }: { params: { slug: s
           <h1 className="text-3xl sm:text-5xl font-extrabold text-[#35313B] font-heading">
             {solution.title}
           </h1>
-          <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed">
-            {solution.summary}
-          </p>
+          {(solution.summary || solution.description) && (
+            <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-relaxed line-clamp-3">
+              {stripHtml(solution.summary || solution.description)}
+            </p>
+          )}
         </div>
       </section>
 
@@ -67,9 +71,7 @@ export default async function SolutionDetailPage({ params }: { params: { slug: s
               <h2 className="text-2xl font-bold text-[#35313B] font-heading">
                 Engineering Scope & Design Parameters
               </h2>
-              <div className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap space-y-4">
-                {solution.description}
-              </div>
+              <RichTextContent html={solution.description || solution.summary} />
             </div>
 
             {solution.features && solution.features.length > 0 && (
