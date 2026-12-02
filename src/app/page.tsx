@@ -215,13 +215,13 @@ export default async function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#35313B]/80 via-transparent to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
                   <span className="px-2.5 py-1 rounded bg-[#645394] text-[10px] font-mono font-bold uppercase tracking-wider">
-                    Kolkata Engineering Center
+                    Engineering Headquarters
                   </span>
                   <h4 className="text-base font-bold font-heading">
-                    PS Srijan Corporate Park, Salt Lake
+                    37, Kabi Sukanta Sarani Road, 37/E
                   </h4>
                   <p className="text-xs text-[#D9DDE3]">
-                    Sector V, Kolkata &bull; Turnkey Engineering Management
+                    North Dumdum, West Bengal 700051 &bull; Turnkey Engineering Management
                   </p>
                 </div>
               </div>
@@ -630,7 +630,7 @@ export default async function HomePage() {
               <div className="space-y-3 pt-2 text-xs text-[#D9DDE3]">
                 <div className="flex items-center gap-3">
                   <MapPin className="w-4 h-4 text-[#645394]" />
-                  <span>PS Srijan Corporate Park, Sector V, Salt Lake, Kolkata, West Bengal 700091</span>
+                  <span>37, Kabi Sukanta Sarani Road, 37/E, North Dumdum, West Bengal 700051, India</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-[#645394]" />
@@ -638,7 +638,7 @@ export default async function HomePage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <PhoneCall className="w-4 h-4 text-[#645394]" />
-                  <a href="tel:+919876543210" className="hover:text-white transition">+91 98765 43210</a>
+                  <a href="tel:+916207928912" className="hover:text-white transition">+91 62079 28912</a>
                 </div>
               </div>
             </div>

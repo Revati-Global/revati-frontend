@@ -68,7 +68,7 @@ export default function AboutPage() {
                 Kolkata Engineering Hub
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                Operating out of PS Srijan Corporate Park, Sector V, Salt Lake, Kolkata, our central engineering management directs turnkey projects, boiler manufacturing partnerships, and precision cleanroom HVAC commissions across India and overseas.
+                Operating out of 37, Kabi Sukanta Sarani Road, 37/E, North Dumdum, West Bengal 700051, India, our central engineering management directs turnkey projects, boiler manufacturing partnerships, and precision cleanroom HVAC commissions across India and overseas.
               </p>
             </div>
             <div className="lg:col-span-5">

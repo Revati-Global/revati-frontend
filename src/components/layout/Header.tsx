@@ -34,10 +34,10 @@ export function Header() {
         <div className="flex items-center gap-4 text-slate-300">
           <span className="flex items-center gap-1.5">
             <Phone className="w-3 h-3 text-[#645394]" />
-            <a href="tel:+919876543210" className="hover:text-white transition">+91 98765 43210</a>
+            <a href="tel:+916207928912" className="hover:text-white transition">+91 62079 28912</a>
           </span>
           <span className="hidden md:inline text-[#D9DDE3]/60">|</span>
-          <span className="hidden md:inline text-slate-300">Kolkata, West Bengal</span>
+          <span className="hidden md:inline text-slate-300">North Dumdum, West Bengal</span>
         </div>
       </div>
 

@@ -4,7 +4,7 @@ import React from 'react';
 import { MessageCircle } from 'lucide-react';
 
 export function FloatingWhatsApp() {
-  const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/916207928912?text=${encodeURIComponent(
     'Hello Revati Global, I am interested in your industrial heating and HVAC solutions.'
   )}`;
 

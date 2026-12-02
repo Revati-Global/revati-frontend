@@ -68,11 +68,13 @@ export default function RootLayout({
       'Industrial process heating, commercial heat pumps, precision cleanroom HVAC, and turnkey mechanical piping engineering solutions.',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Pune',
-      addressRegion: 'Maharashtra',
+      streetAddress: '37, Kabi Sukanta Sarani Road, 37/E',
+      addressLocality: 'North Dumdum',
+      addressRegion: 'West Bengal',
+      postalCode: '700051',
       addressCountry: 'India',
     },
-    telephone: '+91 98765 43210',
+    telephone: '+91 62079 28912',
     email: 'info@revatiglobal.com',
     sameAs: ['https://linkedin.com/company/revatiglobal'],
   };

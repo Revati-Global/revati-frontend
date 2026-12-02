@@ -61,11 +61,11 @@ export function Footer() {
             <div className="space-y-2.5 text-xs text-[#D9DDE3]">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#645394] shrink-0 mt-0.5" />
-                <span>PS Srijan Corporate Park, Sector V, Salt Lake, Kolkata, West Bengal 700091, India</span>
+                <span>37, Kabi Sukanta Sarani Road, 37/E, North Dumdum, West Bengal 700051, India</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#645394] shrink-0" />
-                <a href="tel:+919876543210" className="hover:text-white transition font-mono">+91 98765 43210</a>
+                <a href="tel:+916207928912" className="hover:text-white transition font-mono">+91 62079 28912</a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#645394] shrink-0" />

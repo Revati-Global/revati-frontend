@@ -94,7 +94,7 @@ export default function ContactPage() {
                   <MapPin className="w-5 h-5 text-[#645394] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-white block mb-0.5">Corporate & Engineering Headquarters</span>
-                    <span>PS Srijan Corporate Park, Sector V, Salt Lake, Kolkata, West Bengal 700091, India</span>
+                    <span>37, Kabi Sukanta Sarani Road, 37/E, North Dumdum, West Bengal 700051, India</span>
                   </div>
                 </div>
 
@@ -102,7 +102,7 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-[#645394] shrink-0 mt-0.5" />
                   <div>
                     <span className="font-bold text-white block mb-0.5">Telephone</span>
-                    <a href="tel:+919876543210" className="hover:text-white transition font-mono">+91 98765 43210</a>
+                    <a href="tel:+916207928912" className="hover:text-white transition font-mono">+91 62079 28912</a>
                   </div>
                 </div>
 
@@ -213,7 +213,7 @@ export default function ContactPage() {
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+91 98765 43210"
+                        placeholder="+91 62079 28912"
                         className="w-full px-3.5 py-2.5 rounded-xl border border-[#D9DDE3] focus:border-[#645394] focus:outline-none"
                       />
                     </div>
