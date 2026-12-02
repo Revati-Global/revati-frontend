@@ -65,9 +65,9 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
 
       {/* Content */}
       <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="relative h-96 w-full rounded-3xl overflow-hidden border border-[#D9DDE3] shadow-md bg-slate-100">
+        <div className="relative h-64 sm:h-96 w-full rounded-3xl overflow-hidden border border-[#D9DDE3] shadow-md bg-slate-100">
           <Image
-            src={post.image || 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=1200&auto=format&fit=crop'}
+            src={post.image || '/images/img/projects/project3.jpg'}
             alt={post.title}
             fill
             priority

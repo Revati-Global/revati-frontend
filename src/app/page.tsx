@@ -58,9 +58,9 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="space-y-24 pb-20">
-      {/* 1. HERO BANNER SECTION (Futuretek Banner Slider Look with Revati Ultra Violet Brand) */}
-      <section className="relative min-h-[580px] lg:min-h-[640px] flex items-center justify-center bg-[#35313B] overflow-hidden text-white">
+    <div className="space-y-16 sm:space-y-24 pb-12 sm:pb-20">
+      {/* 1. HERO BANNER SECTION */}
+      <section className="relative min-h-[480px] sm:min-h-[580px] lg:min-h-[640px] flex items-center justify-center bg-[#35313B] overflow-hidden text-white">
         {/* Background Image with Dark Ultra Violet Overlay */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -227,7 +227,7 @@ export default async function HomePage() {
               </div>
             </div>
             {/* Experience Pill */}
-            <div className="absolute top-6 -right-3 sm:top-8 sm:-right-6 p-4 rounded-2xl bg-[#645394] text-white shadow-xl flex items-center gap-3 border-2 border-white">
+            <div className="absolute top-4 right-4 sm:top-8 sm:-right-6 p-3.5 sm:p-4 rounded-2xl bg-[#645394] text-white shadow-xl flex items-center gap-3 border-2 border-white">
               <Award className="w-8 h-8 text-white shrink-0" />
               <div>
                 <div className="text-xl font-bold font-mono leading-none text-white">10+ Years</div>

@@ -1,8 +1,16 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingWhatsApp } from '@/components/common/FloatingWhatsApp';
+import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#645394',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://revatiglobal.com'),
@@ -24,6 +32,12 @@ export const metadata: Metadata = {
   authors: [{ name: 'Revati Global Engineering Team' }],
   creator: 'Revati Global',
   publisher: 'Revati Global',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'Revati Global',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '32x32' },
@@ -97,11 +111,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-white text-[#35313B]">
+      <body className="min-h-screen flex flex-col bg-white text-[#35313B] selection:bg-[#645394] selection:text-white overflow-x-clip">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 min-w-0">{children}</main>
         <Footer />
         <FloatingWhatsApp />
+        <MobileBottomNav />
       </body>
     </html>
   );

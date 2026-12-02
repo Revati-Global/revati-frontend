@@ -55,9 +55,9 @@ export default async function ProjectDetailPage({ params }: { params: { slug: st
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-8 space-y-10">
-            <div className="relative h-80 sm:h-[420px] w-full rounded-3xl overflow-hidden border border-[#D9DDE3] shadow-md bg-slate-100">
+            <div className="relative h-64 sm:h-[420px] w-full rounded-3xl overflow-hidden border border-[#D9DDE3] shadow-md bg-slate-100">
               <Image
-                src={project.image || 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=1200&auto=format&fit=crop'}
+                src={project.image || '/images/img/projects/project1.jpg'}
                 alt={project.title}
                 fill
                 priority

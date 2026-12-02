@@ -77,7 +77,7 @@ export function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-[#524378] bg-[#28252D] py-5 px-4 sm:px-8 text-[11px] text-[#D9DDE3]/80">
+      <div className="border-t border-[#524378] bg-[#28252D] pt-5 pb-24 lg:pb-5 px-4 sm:px-8 text-[11px] text-[#D9DDE3]/80">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <p>&copy; {new Date().getFullYear()} Revati Global. All rights reserved.</p>
           <div className="flex items-center gap-6">

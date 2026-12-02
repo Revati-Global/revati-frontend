@@ -56,9 +56,9 @@ export default async function SolutionDetailPage({ params }: { params: { slug: s
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Content Area */}
           <div className="lg:col-span-8 space-y-10">
-            <div className="relative h-80 sm:h-96 w-full rounded-3xl overflow-hidden border border-[#D9DDE3] shadow-md bg-slate-100">
+            <div className="relative h-64 sm:h-96 w-full rounded-3xl overflow-hidden border border-[#D9DDE3] shadow-md bg-slate-100">
               <Image
-                src={solution.image || 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=1200&auto=format&fit=crop'}
+                src={solution.image || '/images/img/projects/project1.jpg'}
                 alt={solution.title}
                 fill
                 priority

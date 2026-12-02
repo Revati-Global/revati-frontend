@@ -61,9 +61,9 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Main Info */}
           <div className="lg:col-span-8 space-y-10">
-            <div className="relative h-80 sm:h-[420px] w-full rounded-3xl overflow-hidden border border-[#D9DDE3] shadow-md bg-slate-100">
+            <div className="relative h-64 sm:h-[420px] w-full rounded-3xl overflow-hidden border border-[#D9DDE3] shadow-md bg-slate-100">
               <Image
-                src={product.image || 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=1200&auto=format&fit=crop'}
+                src={product.image || '/images/img/projects/project1.jpg'}
                 alt={product.title}
                 fill
                 priority
@@ -101,19 +101,19 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                 </div>
                 <div className="divide-y divide-[#D9DDE3] text-xs">
                   {product.capacity && (
-                    <div className="grid grid-cols-2 p-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 p-4">
                       <span className="font-bold text-slate-600">Rated Thermal Capacity</span>
                       <span className="text-[#35313B] font-mono font-bold">{product.capacity}</span>
                     </div>
                   )}
                   {product.power && (
-                    <div className="grid grid-cols-2 p-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 p-4">
                       <span className="font-bold text-slate-600">Power & Electrical Specs</span>
                       <span className="text-[#35313B] font-mono font-bold">{product.power}</span>
                     </div>
                   )}
                   {product.specifications.map((spec, idx) => (
-                    <div key={idx} className="grid grid-cols-2 p-4">
+                    <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 gap-1 p-4">
                       <span className="font-bold text-slate-600">{spec.key}</span>
                       <span className="text-[#35313B] font-mono">{spec.value}</span>
                     </div>
