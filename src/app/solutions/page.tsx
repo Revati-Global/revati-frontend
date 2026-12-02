@@ -43,7 +43,7 @@ export default async function SolutionsPage() {
             >
               <div className="relative h-64 w-full bg-slate-100 overflow-hidden">
                 <Image
-                  src={sol.image || '/images/img/services/service1.jpg'}
+                  src={sol.image || '/images/img/projects/project1.jpg'}
                   alt={sol.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"

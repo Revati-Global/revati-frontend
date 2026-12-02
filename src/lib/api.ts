@@ -119,7 +119,7 @@ export interface BlogPost {
 }
 
 // -------------------------------------------------------------
-// Real Fallback Data (100% matched to Futuretek original dump & assets)
+// Clean Fallback Data (used only if live API is unreachable)
 // -------------------------------------------------------------
 
 export const FALLBACK_BANNERS: Banner[] = [
@@ -177,8 +177,8 @@ export const FALLBACK_SOLUTIONS: Solution[] = [
     id: 1,
     title: 'Plant Upgrade & Improvement',
     slug: 'plant-upgrade-and-improvement',
-    summary: 'Comprehensive plant modernization, efficiency optimization, and energy audit engineering.',
-    description: 'Revati Global is a trusted partner in industrial plant retrofitting, boiler modernization, and process heating efficiency optimization.',
+    summary: 'Comprehensive industrial thermal plant modernization, waste heat recovery integration, fuel conversion, and energy audit engineering for maximum boiler efficiency.',
+    description: 'Revati Global provides turnkey plant upgrade and modernization engineering designed to boost thermal efficiency, lower fuel consumption, and ensure continuous statutory compliance across process industries.',
     image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/solutions/4d7d75e1-6d19-41b1-ba85-73ba750d12be.webp'
   },
   {
@@ -187,7 +187,7 @@ export const FALLBACK_SOLUTIONS: Solution[] = [
     slug: 'annual-service-contracts',
     summary: 'Dedicated routine maintenance, preventive diagnostics, and emergency onsite technical support.',
     description: 'Comprehensive annual maintenance contracts ensuring maximum uptime, certified calibration, and continuous steam reliability.',
-    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/solutions/75bb7dc9-936b-415b-aeda-e6c93d20e07d.webp'
+    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/solutions/d09f27b0-ae19-4e1c-acb3-f964f230fbc6.webp'
   },
   {
     id: 3,
@@ -203,7 +203,7 @@ export const FALLBACK_SOLUTIONS: Solution[] = [
     slug: 'balance-of-plant',
     summary: 'Turnkey thermal fluid auxiliaries, deaerators, feed water stations, and economizers.',
     description: 'Complete balance of plant engineering integrating boilers, economizers, water treatment, and electrical control panels.',
-    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/solutions/4d7d75e1-6d19-41b1-ba85-73ba750d12be.webp'
+    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/solutions/df07c533-fb48-4b3d-879a-dd58ffaad2b1.webp'
   }
 ];
 
@@ -302,53 +302,37 @@ export const FALLBACK_PROJECTS: Project[] = [
   }
 ];
 
-export const FALLBACK_TESTIMONIALS: Testimonial[] = [
-  {
-    id: 1,
-    full_name: 'Sheela Adhikari',
-    company_name: 'Manufacturing Operations',
-    position: 'Technical Director',
-    message: 'I have been using the Shellmax Boiler for over two years at our manufacturing facility. It is easy to maintain, and the energy savings experienced have a positive impact on our overall cost structure.',
-    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/testimonials/51bf09e2-b70a-44f2-b967-208304a83354.webp'
-  },
-  {
-    id: 2,
-    full_name: 'Nisha Karki',
-    company_name: 'Industrial Processing Hub',
-    position: 'Plant Operations Manager',
-    message: 'Combipac boiler performance is highly efficient, providing consistent steam generation while keeping fuel consumption to a minimum. It has contributed to a cleaner and more sustainable operation.',
-    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/testimonials/d93ed173-6da0-443f-b1f9-58036fe872c7.webp'
-  },
-  {
-    id: 3,
-    full_name: 'Mamata Gurung',
-    company_name: 'Engineering Systems Ltd',
-    position: 'Facilities Lead',
-    message: 'Choosing Aquatherm for our plumbing systems has been one of the best decisions for our business. The durability and reliability of the pipes have significantly reduced maintenance costs and downtime.',
-    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/testimonials/91a484ba-024d-4828-94d2-a2d103e04cc1.webp'
-  }
-];
+export const FALLBACK_TESTIMONIALS: Testimonial[] = [];
 
 export const FALLBACK_DOWNLOADS: DownloadItem[] = [
   {
     id: 1,
-    title: 'Shellmax Global Series Technical Manual',
-    category: 'Datasheet',
+    title: 'Shellmax Series Steam Boiler Technical Brochure',
+    category: 'Steam Boilers',
     description: 'Complete technical specifications, burner configurations, and dimension schedules.',
-    file: '/brand/corporate-profile.pdf',
-    file_size: '3.4 MB'
+    file: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/products/9eabd8f6-db1c-45da-ba61-267ff4ede01d.pdf',
+    file_size: 'PDF Brochure'
   }
 ];
 
 export const FALLBACK_BLOGS: BlogPost[] = [
   {
-    id: 1,
-    title: 'Technology is important for your business and industry growth',
-    slug: 'technology-is-important-for-your-business-you-use-technology-makes',
-    summary: 'How modern boiler technologies, digital dosing, and smart monitoring optimize energy output.',
-    published_at: '2025-04-08',
+    id: 4,
+    title: 'Revolutionizing Water and Fuel Management Solutions for a Sustainable Future',
+    slug: 'revolutionizing-water-and-fuel-management-solutions-for-a-sustainable-future',
+    summary: 'Exploring specialty water and fuel management solutions engineered to enhance process efficiency, conserve water, and reduce industrial emissions.',
+    published_at: '2024-05-21',
     author: 'Revati Engineering Team',
-    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/blogs/0af8d54b-405a-4875-b371-d437276aa27d.webp'
+    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/blogs/d7c95812-f4f0-4afd-911d-7084c97e2626.webp'
+  },
+  {
+    id: 5,
+    title: 'Precision Perfected: The Grundfos DDA Digital Dosing Pump',
+    slug: 'precision-perfected-the-grundfos-dda-digital-dosing-pump',
+    summary: 'How SMART digital diaphragm dosing technology improves precision fluid control across industrial cooling and boiler water treatment.',
+    published_at: '2024-05-21',
+    author: 'Revati Engineering Team',
+    image: 'https://jpnzetekuwlnefxdrbgt.supabase.co/storage/v1/object/public/revati-media/blogs/a6eb49a5-5cbd-42ee-8b8c-eea3344bf30a.webp'
   }
 ];
 
@@ -486,7 +470,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     });
     if (!res.ok) return FALLBACK_TESTIMONIALS;
     const data = await res.json();
-    return data.testimonials?.length ? data.testimonials : FALLBACK_TESTIMONIALS;
+    return Array.isArray(data.testimonials) ? data.testimonials : FALLBACK_TESTIMONIALS;
   } catch {
     return FALLBACK_TESTIMONIALS;
   }

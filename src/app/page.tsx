@@ -317,7 +317,7 @@ export default async function HomePage() {
               >
                 <div className="relative h-48 w-full overflow-hidden bg-slate-100">
                   <Image
-                    src={sol.image?.startsWith('http') ? sol.image : (sol.image || `/images/img/services/service${(index % 4) + 1}.jpg`)}
+                    src={sol.image?.startsWith('http') ? sol.image : (sol.image || `/images/img/projects/project${(index % 4) + 1}.jpg`)}
                     alt={sol.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"

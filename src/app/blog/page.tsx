@@ -43,7 +43,7 @@ export default async function BlogPage() {
             >
               <div className="relative h-64 w-full bg-slate-100 overflow-hidden">
                 <Image
-                  src={post.image || '/images/img/blogs/blog1.jpg'}
+                  src={post.image || '/images/img/projects/project3.jpg'}
                   alt={post.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"

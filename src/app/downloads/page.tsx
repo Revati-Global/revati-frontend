@@ -63,16 +63,26 @@ export default async function DownloadsPage() {
                 <span className="text-[11px] text-slate-400 font-mono font-medium">
                   {doc.file_size || 'PDF Document'}
                 </span>
-                <a
-                  href={doc.file}
-                  target="_blank"
-                  rel="noreferrer"
-                  download
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#645394] hover:bg-[#524378] text-white text-xs font-bold transition shadow-sm"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download</span>
-                </a>
+                {doc.file ? (
+                  <a
+                    href={doc.file}
+                    target="_blank"
+                    rel="noreferrer"
+                    download
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#645394] hover:bg-[#524378] text-white text-xs font-bold transition shadow-sm"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download</span>
+                  </a>
+                ) : (
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F2F1F5] hover:bg-[#645394]/10 text-[#645394] text-xs font-bold transition"
+                  >
+                    <span>Request PDF</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                )}
               </div>
             </div>
           ))}
