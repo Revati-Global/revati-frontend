@@ -4,6 +4,8 @@ public/frontend
 public/uploads
 .env
 .env.*
+.env.prod
+env.prod
 !.env.example
 .git
 .DS_Store
