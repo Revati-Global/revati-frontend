@@ -24,6 +24,16 @@ export const metadata: Metadata = {
   authors: [{ name: 'Revati Global Engineering Team' }],
   creator: 'Revati Global',
   publisher: 'Revati Global',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/favicon.png', type: 'image/png', sizes: '64x64' },
+    ],
+    apple: [
+      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+    shortcut: ['/favicon.ico'],
+  },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
